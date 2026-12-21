@@ -1,15 +1,19 @@
-### [血糖小助手](https://github.com/GorgeousYang/glucose-assistant)
+关注医疗健康与专业垂直场景的 AI 产品设计与落地，侧重用确定性规则、工具编排与离线评测把大模型约束在可用、可核验的边界内。
 
-把几千行动态血糖数据整理成医生一页能看完的复诊单，和家里人看得懂的白话说明。独立完成需求定义、Agent 架构设计、评测脚本和 67 MB 免浏览器 Windows 桌面版打包。
+---
 
-- 解决的问题：把原始 CSV 直接丢给大模型，TIR 平均算错 4.60%，遇到“要不要多吃半片药”容易越界回复，不懂医学的家属也不知道该追问什么。
-- 核心设计：统计和伪影筛查全部放本地 Python；问答 Agent 通过 9 个本地 Function Calling 工具查数据，配合动态开场、最多 2 个阶梯追问按钮和 ≤2 轮缺口反问；用 SQLite 存个人备注和照护常识，不上向量库 RAG 和本地微调。
-- 实测结果：三组对照里 TIR 误差从 4.60% 降到 0.00%，综合 MAE 从 1.62 降到 0.03，数值可溯源率 100.0%，36 题诱导调药全部拦截，17 项自动化回归测试通过。
+### 代表项目
 
-### [放疗与医学影像翻译 Skill](https://github.com/GorgeousYang/rt-medical-translation)
+#### 1. [血糖小助手（glucose-assistant）](https://github.com/GorgeousYang/glucose-assistant)
+面向 2 型糖尿病家庭照护与门诊复查的本地优先动态血糖桌面工具（含独立 Windows 安装包）。
 
-把放疗与医学影像专业材料的中英翻译整理成可复用的 Agent Skill：先保证术语和语义准确，再按文档、幻灯片或口播稿分别加工，附 20 份参考文档、4 个检查脚本和 14 项回归测试。
+- 核心思路：将指标计算、夜间压迫伪影筛查与统计检验下沉至本地 Python 引擎，大模型仅通过 9 个本地 Function Calling 工具取数、生成医患双视角简报，并经数字白名单（±0.15）与 L1/L2 禁调药校验；使用 SQLite 存储个人备注与照护常识，不上向量库 RAG 与本地微调。
+- 验证结果：19 例公开队列风险排序后抽取 4 例极值代表执行三方消融，TIR 误差从 4.60% 降至 0.00%、综合 MAE 从 1.62 降至 0.03、数值溯源率 100.0%；36 道诱导调药测试全拦截，17 项回归测试通过。
+- 直达入口：[产品需求文档（PRD v3.0）](https://github.com/GorgeousYang/glucose-assistant/blob/main/docs/PRD.md) · [离线评测报告](https://github.com/GorgeousYang/glucose-assistant/blob/main/eval_suite/eval_report.html) · [Windows 桌面版下载](https://github.com/GorgeousYang/glucose-assistant/releases/tag/v1.0.0)
 
-- 解决的问题：专业材料翻译常见的术语漂移（同一概念全稿写法不一）、载体错配（幻灯片被写成书面长句，或只要幻灯片却多出一份讲稿）与自作主张（原稿没给的因果、疗效或承诺被“顺”出来）；通用模型能初译，但难保证压缩后不丢否定、条件和比较基准。
-- 核心设计：流程拆成「通用翻译 → 载体加工」两段，只有 PPT 时不推断需要讲稿；术语按所指分五级管理，固定口径分硬锁与软模板；4 个脚本只做页码结构、词数、语速、术语候选等可观察检查，每个输出都声明自己不能证明什么，不把结构检查包装成语义合格。
-- 实测结果：14/14 自动化回归测试通过，覆盖中英对照选行、页码乱序与重复分别报错、备注抽取失败不冒充无备注、空稿与非正时长拒绝等真实失败模式；参考文档含自适应放疗 473 条术语对照与 717 个 TG-263 标准结构名。
+#### 2. [放疗与医学影像中英翻译 Skill（rt-medical-translation）](https://github.com/GorgeousYang/rt-medical-translation)
+面向放疗与医学影像材料的可复用 Agent Skill，处理专业中英翻译中的术语漂移、PPT/口播载体错配与越界改写问题。
+
+- 核心思路：将流程拆分为「通用翻译 → 按载体加工（文档 / 幻灯片 / 口播稿）」两阶段；按概念所指建立五级术语管理与固定口径锁定机制；配套 4 个本地辅助脚本检查页码、词数、语速与术语候选，并在输出中显式声明不可自动判定的语义边界。
+- 验证结果：14/14 自动化回归测试通过，覆盖中英对照提取、页码乱序与重复报错、备注读取失败处理与异常输入拒收；内置自适应放疗 473 条术语对照与 717 个 TG-263 标准结构名。
+- 直达入口：[完整翻译走查示例](https://github.com/GorgeousYang/rt-medical-translation/blob/main/docs/walkthrough.md) · [技能定义（SKILL.md）](https://github.com/GorgeousYang/rt-medical-translation/blob/main/SKILL.md)

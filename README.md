@@ -15,5 +15,5 @@
 - 验证结果：17/17 自动化回归测试通过，覆盖中英对照提取、中文提示语剔除、开场块与页码校验、备注读取失败处理与异常输入拒收；内置 22 份参考文档（含自适应放疗 473 条术语对照、GB/T 17857—1999 国标术语 426 条与 717 个 TG-263 标准结构名）。
 - 直达入口：[完整翻译走查示例](https://github.com/GorgeousYang/rt-medical-translation/blob/main/docs/walkthrough.md) · [技能定义（SKILL.md）](https://github.com/GorgeousYang/rt-medical-translation/blob/main/SKILL.md)
 
-> **八类规则失效与修法**：[速览](https://github.com/GorgeousYang/rt-medical-translation/blob/main/docs/rule-failure-framework.md) · [完整论文 PDF](https://github.com/GorgeousYang/rt-medical-translation/blob/main/docs/rule-failure-analysis.pdf)  
-> 回溯 Skill 迭代中的规则级修订：仅 8% 的失效能靠增加规则解决，维护期落点扩散占 34%。总结了六种修法与现场检查表，可用于维护同类 Agent Skill 或 Prompt 规则库。
+> **Skill 规则失效与修法分析**：[速览](https://github.com/GorgeousYang/rt-medical-translation/blob/main/docs/rule-failure-framework.md) · [完整论文 PDF](https://github.com/GorgeousYang/rt-medical-translation/blob/main/docs/rule-failure-analysis.pdf)  
+> 针对这个 Skill 的 50 次规则修改做了一次分类复盘：新增规则只能解决少数遗漏，绝大多数失效来自多处未同步、边界模糊或触发位置不当。文档整理了对应的修法与检查清单，也适用于维护其他同类规则库。

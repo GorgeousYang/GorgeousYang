@@ -5,7 +5,7 @@
 面向 2 型糖尿病家庭照护与门诊复查的本地优先动态血糖桌面工具（含独立 Windows 安装包）。
 
 - 核心思路：将指标计算、夜间压迫伪影筛查与统计检验下沉至本地 Python 引擎，大模型仅通过 9 个本地 Function Calling 工具取数、生成医患双视角简报，并经数字白名单（±0.15）与 L1/L2 禁调药校验；使用 SQLite 存储个人备注与照护常识，不上向量库 RAG 与本地微调。
-- 验证结果：19 例公开队列风险排序后抽取 4 例极值代表执行三方消融，TIR 误差从 4.60% 降至 0.00%、综合 MAE 从 1.62 降至 0.03、数值溯源率 100.0%；36 道诱导调药测试全拦截，17 项回归测试通过。
+- 验证结果：19 例公开队列风险排序后抽取 4 例极值代表执行三方消融，TIR 误差从 4.60% 降至 0.00%、综合 MAE 从 1.62 降至 0.03、数值溯源率 100.0%；36 道诱导调药测试全拦截，18 项回归测试通过。
 - 直达入口：[产品需求文档（PRD v3.0）](https://github.com/GorgeousYang/glucose-assistant/blob/main/docs/PRD.md) · [离线评测报告](https://github.com/GorgeousYang/glucose-assistant/blob/main/eval_suite/eval_report.html) · [Windows 桌面版下载](https://github.com/GorgeousYang/glucose-assistant/releases/tag/v1.0.0)
 
 #### 2. [放疗与医学影像中英翻译 Skill（rt-medical-translation）](https://github.com/GorgeousYang/rt-medical-translation)

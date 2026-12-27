@@ -19,8 +19,8 @@
 > 针对这个 Skill 的 50 次规则修改做了一次分类复盘：新增规则只能解决少数遗漏，绝大多数失效来自多处未同步、边界模糊或触发位置不当。文档整理了对应的修法与检查清单，也适用于维护其他同类规则库。
 
 #### 3. [电子猫 · 电催化科研知识库（ElectroCat-RAG）](https://github.com/GorgeousYang/ElectroCat-RAG)
-面向电催化计算研究者的本地 RAG 助手，解决中文提问难匹配英文术语、计算参数分散在正文和补充材料、回答难回查原文三个问题。
+面向 CO₂ 电还原与固液界面计算的本地 RAG 知识库，支持用中文检索英文论文、补充材料（SI）和软件手册，定位计算参数的原文出处。
 
-- 核心思路：从研究者复核计算条件的流程出发，把检索验收从「找到目标论文」细化到「找到能核对参数的原文段落」。用化学式分词、BM25 与 BGE 向量双路召回、RRF 融合和 MiniLM 重排，针对参数题再做文档内检索。通过 6 个只读 MCP 工具接入 Agent，将日常问答、个人收藏和主库更新分开，支持文件级溯源、去重与版本回滚。
-- 验证结果：在 1,402 篇论文、845 份补充材料及 106 份手册与教程上完成 25 题对照评测。7 道定点题中，两组 Top-8 目标论文命中均为 6/7，要求同一片段同时命中目标 DOI 和指定词项时，混合检索从词法基线的 5/7 提升至 6/7。4/4 道虚构或域外问题返回空证据，内容检索耗时中位数由 0.79 秒增至 1.38 秒。
-- 直达入口：[产品设计与取舍](https://github.com/GorgeousYang/ElectroCat-RAG/blob/main/docs/PRODUCT.md) · [检索对照评测](https://github.com/GorgeousYang/ElectroCat-RAG/blob/main/docs/EVALUATION.md) · [原文定位示例](https://github.com/GorgeousYang/ElectroCat-RAG#一次检索能帮研究者做什么) · [体验版下载](https://github.com/GorgeousYang/ElectroCat-RAG/releases/tag/v1.2.0)
+- 核心思路：保留 Cu(111)、Cs⁺ 等晶面和离子标记，用 BM25 与 BGE 向量双路召回、RRF 融合和 MiniLM 重排。查具体参数时，在目标论文的正文和 SI 内再次检索，返回文件、页码或段落。通过 6 个只读 MCP 工具接入 Codex 和 Antigravity。
+- 验证结果：在包含 1,402 篇论文、845 份 SI 和 106 份手册与教程的本地库上完成 25 题对照评测。7 道定点题中，词法检索与混合检索均有 6 题在前 8 条结果中找到目标论文。要求同一片段同时命中目标 DOI 和指定词项时，词法检索命中 5/7，混合检索命中 6/7。
+- 直达入口：[原文定位示例](https://github.com/GorgeousYang/ElectroCat-RAG#原文定位示例) · [检索对照评测](https://github.com/GorgeousYang/ElectroCat-RAG/blob/main/docs/EVALUATION.md) · [体验版下载](https://github.com/GorgeousYang/ElectroCat-RAG/releases/tag/v1.2.0)

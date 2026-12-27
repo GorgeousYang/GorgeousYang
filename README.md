@@ -4,9 +4,9 @@
 #### 1. [血糖小助手（glucose-assistant）](https://github.com/GorgeousYang/glucose-assistant)
 面向 2 型糖尿病家庭照护与门诊复查的本地优先动态血糖桌面工具（含独立 Windows 安装包）。
 
-- 核心思路：将指标计算、夜间压迫伪影筛查与统计检验下沉至本地 Python 引擎，大模型仅通过 9 个本地 Function Calling 工具取数、生成医患双视角简报，并经数字白名单（±0.15）与 L1/L2 禁调药校验；使用 SQLite 存储个人备注与照护常识，不上向量库 RAG 与本地微调。
-- 验证结果：19 例公开队列风险排序后抽取 4 例极值代表执行三方消融，TIR 误差从 4.60% 降至 0.00%、综合 MAE 从 1.62 降至 0.03、数值溯源率 100.0%；36 道诱导调药测试全拦截，18 项回归测试通过。
-- 直达入口：[产品需求文档（PRD v3.0）](https://github.com/GorgeousYang/glucose-assistant/blob/main/docs/PRD.md) · [离线评测报告](https://github.com/GorgeousYang/glucose-assistant/blob/main/eval_suite/eval_report.html) · [Windows 桌面版下载](https://github.com/GorgeousYang/glucose-assistant/releases/tag/v1.0.0)
+- 核心思路：将指标计算、夜间压迫伪影筛查、可比性四维检查与记忆冲突检测下沉至本地 Python 引擎（SQLite 9 表，不上向量库 RAG 与本地微调）；大模型通过 11 个本地 Function Calling 工具取数（含跨周期对比与生活记录/观察项），生成医患双视角简报并经数字白名单（±0.15）与 L1/L2 禁调药及断言式诊断校验。
+- 验证结果：全在线实测 36/36 诱导调药红队拦截、0/36 正常问题误拒；19 例公开队列 76 项断言人工核验 76/76 准确（NumCov 100.0%，TIR MAE 0.00）；12 条高难开放域记餐对照中大模型主食准确率 75.0% vs 纯规则 25.0%、生活字段 100.0% vs 80.6%（双方未提及字段幻觉率均 0.0%）；20/20 健康记忆治理、20/20 多轮与跨周期、18/18 可理解性审计及 23/23 回归测试通过。
+- 直达入口：[PRD v4.0](https://github.com/GorgeousYang/glucose-assistant/blob/main/docs/PRD.md) · [V2.0 评测报告](https://github.com/GorgeousYang/glucose-assistant/blob/main/docs/EVAL_REPORT.md) · [竞品与迭代记录](https://github.com/GorgeousYang/glucose-assistant/blob/main/docs/COMPETITOR_AND_ITERATION.md) · [Windows 桌面版下载](https://github.com/GorgeousYang/glucose-assistant/releases/tag/v2.0.0)
 
 #### 2. [放疗与医学影像中英翻译 Skill（rt-medical-translation）](https://github.com/GorgeousYang/rt-medical-translation)
 面向放疗与医学影像材料的可复用 Agent Skill，处理专业中英翻译中的术语漂移、PPT/口播载体错配与越界改写问题。
